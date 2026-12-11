@@ -1,0 +1,14 @@
+---
+name: task-to-skill
+description: Turn a task, recently completed workflow, or explicit procedure into a reusable Agent Skills package when the user asks to make, write, or update a skill from it.
+---
+
+# Task to Skill
+
+Use this when the user asks for a skill based on work or a procedure, including “make this a skill.” Do not start merely because a task was completed, or because the user asks whether a skill is possible. Do not replace an unrelated request to find or install an existing skill.
+
+1. **Identify the workflow.** Start with the task or procedure the user named. For “this,” use the current task and its verified results. Read only the relevant conversation, files, or task results. Identify the goal, inputs, useful decisions, failure paths, approval gates, and observable success. If multiple workflows are equally plausible, ask which one; if any behavior is untested, say so.
+2. **Extract what transfers.** Keep the steps and decisions that improved the result. Separate rules from examples. Preserve prerequisites, the fallback when a tool fails, and the conditions for stopping or checking with the user. Do not replay the original task. Use descriptive placeholders rather than copying private chats, credentials, internal identifiers, personal paths, or secrets. Past permission for an action does not become standing permission.
+3. **Write the smallest useful package.** Reuse or update an existing matching skill when requested. Otherwise choose a short lowercase hyphenated name and create a matching directory with `SKILL.md`. Add YAML frontmatter with the exact directory name and a description that says what it does and when it triggers. Give the Markdown body a clear procedure, checks, and meaningful fallbacks. Add relative references or scripts only if needed; keep machine-specific tools and assumptions labeled. Follow the [Agent Skills specification](https://agentskills.io/specification).
+4. **Validate before reporting.** Read back the saved file. Verify the frontmatter parses, the name matches the folder and uses the allowed characters, the description is nonempty and within the spec, and every bundled reference resolves. Use the reference validator if available. Walk through one representative request and one near miss to check the trigger and expected result; use a safe fixture for any live test. Do not describe a format check or tabletop example as a live pass.
+5. **Deliver in the requested scope.** If the user requests an installed personal skill, save it in the discoverable personal skill location on the intended computer and report whether discovery was verified. If the request is for a draft, deliver the draft without installing it. Do not overwrite a different skill, change custom instructions or permissions, push to GitHub, or publish unless separately authorized. Report the skill name, how to invoke it, what was verified, and any unresolved restriction.
